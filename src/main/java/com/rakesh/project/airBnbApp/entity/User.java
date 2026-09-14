@@ -1,0 +1,31 @@
+package com.rakesh.project.airBnbApp.entity;
+
+import com.rakesh.project.airBnbApp.entity.enums.Role;
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
+
+import java.util.Set;
+
+@Getter
+@Setter
+@Entity
+@Table(name = "app_user")
+public class User {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long userId;
+
+    @Column(unique = true ,nullable = false)
+    private String email;
+
+    @Column(nullable = false)
+    private String password; //later encode
+
+    private String name;
+
+    @ElementCollection(fetch = FetchType.EAGER)
+    @Enumerated(EnumType.STRING)
+    private Set<Role> role;
+
+}
