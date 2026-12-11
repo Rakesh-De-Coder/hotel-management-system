@@ -5,11 +5,11 @@ import lombok.Data;
 import java.time.LocalDate;
 
 @Data
-public class HotelSearchRequest {
+public class HotelSearchRequestDto {
     private String cityName;
     private LocalDate startDate;
     private LocalDate endDate;
-    private Integer roomNumber;
+    private Integer roomsCount;
 
     private Integer page=0;
     private Integer pageSize=10;
